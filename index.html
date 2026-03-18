@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>OnlyMans</title>
+
+<!-- Google Font Poppins -->
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&display=swap" rel="stylesheet">
+
+<style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body, html {
+        height: 100%;
+        font-family: Arial, sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: flex-end;
+        overflow: hidden;
+        background: linear-gradient(120deg, #0f0c29, #302b63, #24243e);
+        background-size: 400% 400%;
+        animation: gradientBG 15s ease infinite;
+    }
+
+    @keyframes gradientBG {
+        0% {background-position: 0% 50%;}
+        50% {background-position: 100% 50%;}
+        100% {background-position: 0% 50%;}
+    }
+
+    .container { position: relative; text-align: center; width: 100%; }
+
+    .container img {
+        max-width: 80vw;
+        max-height: 60vh;
+        object-fit: contain;
+        border-radius: 15px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.7);
+        margin-bottom: 20px;
+        transition: transform 0.3s ease;
+        cursor: pointer; /* pokazuje da može da se klikne */
+    }
+
+    .container img:hover { transform: scale(1.05); }
+
+    .popup {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        transform: translateX(-50%) translateY(-100%);
+        background: linear-gradient(135deg, #ff6ec4, #7873f5);
+        color: #fff;
+        padding: 20px 40px;
+        border-radius: 0 0 25px 25px;
+        font-size: 1.4rem;
+        font-weight: 600;
+        font-family: 'Poppins', sans-serif;
+        text-shadow: 1px 1px 5px rgba(0,0,0,0.6);
+        box-shadow: 0 10px 40px rgba(0,0,0,0.8);
+        opacity: 0;
+        z-index: 999;
+        animation: slideDown 1s ease forwards, bounceGlow 2s ease-in-out 1s infinite alternate;
+    }
+
+    @keyframes slideDown {
+        0% { transform: translateX(-50%) translateY(-100%); opacity: 0; }
+        100% { transform: translateX(-50%) translateY(0); opacity: 1; }
+    }
+
+    @keyframes bounceGlow {
+        0% { transform: translateX(-50%) translateY(0) scale(1); box-shadow: 0 10px 30px rgba(255,110,196,0.7);}
+        50% { transform: translateX(-50%) translateY(-5px) scale(1.02); box-shadow: 0 15px 40px rgba(120,115,245,0.9);}
+        100% { transform: translateX(-50%) translateY(0) scale(1); box-shadow: 0 10px 30px rgba(255,110,196,0.7);}
+    }
+
+    @media (max-width: 600px) {
+        .popup { font-size: 1rem; padding: 12px 25px; }
+        .container img { max-width: 90vw; max-height: 50vh; }
+    }
+</style>
+</head>
+<body>
+    <div class="container">
+        <img src="slika.jpg" alt="OnlyMans" id="clickableImage">
+        <div class="popup" id="popup">Uspesna transakcija...gusteru jedan napaljeni</div>
+    </div>
+
+    <!-- Background Sound -->
+    <audio id="bgMusic" loop>
+        <source src="zvuk.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+<script>
+    const popup = document.getElementById('popup');
+    const music = document.getElementById('bgMusic');
+    const image = document.getElementById('clickableImage');
+
+    // Pop-up nestaje automatski posle 5 sekundi
+    window.addEventListener('load', () => {
+        setTimeout(() => {
+            popup.style.transition = 'transform 1s ease, opacity 1s ease';
+            popup.style.transform = 'translateX(-50%) translateY(-150%)';
+            popup.style.opacity = '0';
+        }, 5000);
+    });
+
+    // Pokreni muziku od 59 sekunde kada korisnik klikne na sliku
+    image.addEventListener('click', () => {
+        music.currentTime = 59; 
+        music.play().catch(() => {
+            console.log("Klikom na sliku muzika startuje.");
+        });
+    });
+</script>
+</body>
+</html>
